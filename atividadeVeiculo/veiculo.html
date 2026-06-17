@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    
+</head>
+<body>
+
+    <div class="container">
+        <h2>Cadastro de Veículos</h2>
+        <form id="formVeiculo">
+            <input type="text" id="nomeVeiculo" placeholder="Digite o nome do veículo" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <h3>Total de veículos: <span id="qtdVeiculos">0</span></h3>
+        <ul id="listaVeiculos"></ul>
+    </div>
+
+    <script>
+        
+        const veiculos = [];
+
+        
+        const formVeiculo = document.getElementById('formVeiculo');
+        const inputVeiculo = document.getElementById('nomeVeiculo');
+        const listaVeiculos = document.getElementById('listaVeiculos');
+        const qtdVeiculos = document.getElementById('qtdVeiculos');
+
+        
+        function atualizarLista() {
+            listaVeiculos.innerHTML = ''; 
+
+          
+            for (let i = 0; i < veiculos.length; i++) {
+                const item = document.createElement('li');
+                
+                item.textContent = veiculos[i]; 
+                listaVeiculos.appendChild(item);
+            }
+
+         
+            qtdVeiculos.textContent = veiculos.length;
+        }
+
+
+        formVeiculo.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const nome = inputVeiculo.value.trim();
+
+            if (nome !== '') {
+              
+                veiculos.push(nome);
+                
+                atualizarLista(); 
+                inputVeiculo.value = '';
+                inputVeiculo.focus();t
+            }
+        });
+    </script>
+</body>
+</html>
